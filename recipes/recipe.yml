@@ -12,7 +12,6 @@ modules:
   - from-file: module-recipes/files.yml
   - from-file: module-recipes/kargs.yml
   - from-file: module-recipes/dnf.yml
-  - from-file: module-recipes/gnome-extensions.yml
   - from-file: module-recipes/justfiles.yml
   - type: yafti
   - from-file: module-recipes/default-flatpaks.yml
