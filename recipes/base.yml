@@ -73,34 +73,8 @@ modules:
       - rm -r /tmp/ublue-config/ 
 
   # Covering ublue-os/main here
-  # Add negativo repo, modify its repo priority & replace some packages like HEIF & mesa
   # Remove chsh & install oversteer-udev rules, as I don't want to rely on potentially outdated RPM
   # The operations below cannot be covered in rpm-ostree module, so it's used as a script
-  - type: dnf
-    repos:
-      nonfree: negativo17
-    # Replace Fedora packages with Negativos (Mesa & HEIF)  
-    install:
-      packages:
-        - libopenjph # Manually install dependency for `libheif`, as Negativo upstreamed it
-        - repo: fedora-multimedia
-          packages:
-            - libheif
-    replace:
-      - from-repo: fedora-multimedia
-        packages:
-          - libva
-          - libva-intel-media-driver
-          - intel-gmmlib
-          - intel-mediasdk
-          - mesa-dri-drivers
-          - mesa-filesystem
-          - mesa-libEGL
-          - mesa-libGL
-          - mesa-libgbm
-          - mesa-va-drivers
-          - mesa-vulkan-drivers
-          
   - type: script
     snippets:
       # Remove chsh
@@ -171,36 +145,13 @@ modules:
         - libratbag-ratbagd
         - zstd
         - wireguard-tools
-        - repo: fedora-multimedia
-          packages:
-            # Graphic stuff
-            - intel-vaapi-driver
-            - libva-utils
-            # Codecs
-            - heif-pixbuf-loader
-            # Audio stuff (Negativo)
-            - pipewire-libs-extra
     replace:
-      - from-repo: fedora-multimedia
-        packages:
-          - old: ffmpeg-free
-            new: ffmpeg
-          - old: libfdk-aac-free
-            new: libfdk-aac
-          - old: libavcodec-free
-            new: libavcodec
       # Workaround OpenCL bug
       # https://github.com/ublue-os/main/pull/692
       - from-repo: fedora
         packages:
           - old: OpenCL-ICD-Loader
             new: ocl-icd
-  - type: dnf
-    install:
-      packages:
-        - repo: fedora-multimedia
-          packages:
-            - ffmpeg-libs
 
   - type: script
     snippets:
