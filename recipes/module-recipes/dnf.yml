@@ -40,7 +40,6 @@ modules:
         - miniaturo
         - foo2zjs
         - sg3_utils
-        - rar
         - pandoc
         - power-profiles-daemon
         - trivalent
